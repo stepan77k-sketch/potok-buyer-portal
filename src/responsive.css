@@ -1,0 +1,214 @@
+@media (max-width: 1160px) {
+  .container { width: calc(100% - 56px) }
+  .summary { gap: 16px; grid-template-columns: minmax(0, 1.75fr) minmax(348px, 1fr) }
+  .status-card { padding: 26px 24px }
+  .invoice-card { padding-inline: 21px }
+  .progress li { width: calc((100% - 5.6rem) / 3) }
+  .progress li:last-child { width: 5.6rem }
+  .progress li::before { left: calc(2.8rem + 18px) }
+  .progress .step-marker { margin-left: calc(2.8rem - 12px) }
+  .step-label { margin-left: 2.8rem }
+  .box-art { top: 8%; right: 0 }
+  .items-tools { padding: 20px; gap: 18px }
+  .filters button { padding-inline: 10px }
+  td, th { padding: 16px 7px; font-size: .9rem }
+  .number { padding-left: 18px; width: 4.5% }
+  .request { padding-right: 12px; width: 21% }
+  .offer { width: 31% }
+  .product { gap: 10px }
+  .thumb { width: 47px; height: 47px }
+  .shipping-cell { padding-left: 2%; width: 14.5% }
+  .subtotal { padding-right: 18px; width: 11% }
+  .payer-strip, .items-footer { padding-inline: 20px }
+}
+
+@media (max-width: 990px) {
+  .preview-link { display: none }
+  .container { width: calc(100% - 40px) }
+  .top-inner { min-height: 68px }
+  .brand-caption { margin-left: 15px; padding-left: 15px; font-size: .875rem }
+  .toolbar { gap: 14px }
+  .title-row { margin: 24px auto 18px }
+  h1 { font-size: 1.8rem }
+  h2 { font-size: 1.24rem }
+  .summary { grid-template-columns: minmax(0, 1fr) 322px }
+  .invoice-card { padding: 20px 17px 15px }
+  .invoice-head h2 { font-size: .875rem }
+  .amount { font-size: 1.95rem }
+  .status-card { padding: 22px 18px 20px }
+  .status-body { max-width: 66% }
+  .status-body h2 { font-size: 1.39rem }
+  .status-body p { font-size: .95rem }
+  .box-art { top: 13%; right: -2% }
+  .progress { margin-top: 21px }
+  .progress li, .progress li:last-child { width: 25%; align-items: center }
+  .progress .step-marker, .step-label { margin-left: 0; transform: none }
+  .progress li::before { left: calc(50% + 17px); width: calc(100% - 34px) }
+  .step-label { font-size: .81rem; white-space: normal; max-width: 94% }
+  .items-tools { gap: 12px; flex-wrap: wrap }
+  .filters button { font-size: .85rem; gap: 6px; padding-inline: 8px }
+  .search { width: 200px; padding-left: 9px }
+  .search input { font-size: .86rem }
+  .payer-strip { gap: 4% }
+  .payer-strip svg { margin-right: -2% }
+  .payer-strip div { font-size: .875rem }
+  .payer-strip button { padding: 9px 11px }
+
+  /* Keep the same data and reading order in the stacked presentation. */
+  .mobile-label { display: block; color: var(--muted); font-weight: 450; font-size: .8125rem; margin-bottom: 4px }
+  table, tbody { display: block; width: auto }
+  thead { position: absolute; clip-path: inset(50%); height: 1px; width: 1px; overflow: hidden; white-space: nowrap }
+  tbody tr {
+    display: grid; align-items: start; border-top: 1px solid var(--line); gap: 16px 22px;
+    grid-template-columns: 2rem 1fr 1fr 1fr 1fr;
+    grid-template-areas: 'num req req item item' '. qty price ship cost'; padding: 21px;
+  }
+  tbody td, tbody th, tbody tr > * { width: auto !important; border: 0; padding: 0 !important; font-size: .9375rem }
+  tbody .number { grid-area: num; border-radius: 6px; background: #f0f3f8; padding: 3px 4px !important; font-size: .8125rem; text-align: center }
+  .number .mobile-label { display: inline }
+  tbody .request { grid-area: req; color: var(--ink); font-weight: 500 }
+  tbody .offer { grid-area: item }
+  tbody .offer .mobile-label { margin-bottom: 5px }
+  .product { font-weight: 550; gap: 10px }
+  .thumb { height: 48px; width: 48px }
+  .product small, .waiting small { margin-top: 3px }
+  .quantity { grid-area: qty; text-align: left }
+  .price { grid-area: price; text-align: left }
+  .shipping-cell { grid-area: ship }
+  .shipping-cell .mobile-label { display: flex }
+  .shipping-cell .mobile-label svg { display: none }
+  .subtotal { grid-area: cost }
+}
+
+@media (max-width: 820px) {
+  .brand-caption { display: none }
+  .items-tools { display: grid; grid-template-columns: 1fr minmax(180px, 37%); gap: 16px }
+  .search { grid-column: 2; grid-row: 1; width: 100% }
+  .filters { grid-row: 2; grid-column: 1 / -1; width: fit-content }
+  .filters button { padding-inline: 13px }
+  .payer-strip svg { display: none }
+  .summary { grid-template-columns: minmax(0, 1fr) 300px; gap: 12px }
+  .bill-state { font-size: .75rem; padding: 4px 8px }
+  .status-card { padding-inline: 14px }
+  .status-body { max-width: 70%; padding-left: 3px }
+  .step-label { font-size: .775rem }
+  .box-art { width: 36%; right: -3% }
+  .items-footer { font-size: .85rem }
+  .items-footer strong { font-size: 1.13rem; margin-left: 7px }
+}
+
+@media (max-width: 739px) {
+  :root { --radius: 16px }
+  .container { width: min(568px, 100% - 32px) }
+  .top-inner { min-height: 64px }
+  .brand { font-size: 1.48rem; gap: 5px }
+  .brand img { width: 33px }
+  .wide-only { display: none }
+  .divider { display: none }
+  .avatar { width: 36px; height: 36px; font-size: .8125rem }
+  .demo-btn { font-size: .84rem; height: 36px; padding-inline: 10px; gap: 6px }
+  .scenarios { right: -50px }
+  .title-row { margin: 20px auto 16px; gap: 3px }
+  h1 { font-size: clamp(1.3rem, 5.85vw, 1.62rem) }
+  h2 { font-size: 1.2rem }
+  .copy { width: 31px }
+  .copy svg { width: 16px }
+  .history-trigger { font-size: .83rem; gap: 5px }
+  .history-trigger svg { width: 17px }
+  .summary { display: flex; flex-direction: column; gap: 14px }
+  .box-art { top: 6%; width: min(38%, 184px); right: 0 }
+  .status-card { padding: 21px 19px 18px; min-height: 210px }
+  .status-body { padding: 0; max-width: 67% }
+  .status-body h2 { font-size: 1.25rem }
+  .status-body p { font-size: .92rem; margin-top: 7px }
+  .text-link { font-size: .9rem }
+  .status-body .text-link { margin-top: 1px }
+  .progress { margin: 21px -9px 0 }
+  .progress li { gap: 8px }
+  .step-label { font-size: .81rem; line-height: 1.28 }
+  .current .step-marker { box-shadow: 0 0 0 4px #215cfa19 }
+  .progress .step-marker { width: 20px; height: 20px }
+  .current .step-marker::after { width: 8px; height: 8px }
+  .progress li::before { top: 9px; left: calc(50% + 14px); width: calc(100% - 28px) }
+  .invoice-card { padding: 18px 19px 14px }
+  .bill-state { font-size: .78rem; padding-inline: 9px }
+  .invoice-head h2 { font-size: .925rem }
+  .amount { font-size: 1.875rem; margin: 7px 0 4px }
+  .invoice-note { font-size: .875rem; margin-bottom: 14px; max-width: none }
+  .invoice-card small { margin-top: 8px }
+  .no-invoice { padding: 20px }
+  .items, .payer-strip { margin-top: 14px }
+  .items-tools { padding: 18px; gap: 13px; display: flex; flex-direction: column; align-items: stretch }
+  .filters { width: 100%; gap: 0 }
+  .filters button { flex: 1 1 auto; font-size: .83rem; gap: 5px; padding: 8px 4px }
+  .filters button span { font-size: .78rem }
+  .search { padding-left: 12px; height: 42px }
+  .search input { font-size: 1rem }
+  tbody tr {
+    position: relative; gap: 14px 6px; padding: 19px;
+    grid-template-columns: .8fr 1.25fr 1fr;
+    grid-template-areas: 'req req req' 'item item item' 'qty price cost' 'ship ship ship';
+  }
+  tbody tr:hover { background: white }
+  tbody .request { padding-right: 35px !important }
+  tbody .number { position: absolute; top: 16px; right: 19px }
+  .offer { padding: 0; overflow-wrap: anywhere }
+  .offer .mobile-label { margin-bottom: 7px }
+  .product { gap: 12px; align-items: flex-start }
+  .thumb { width: 49px; height: 49px }
+  .waiting { background: #f2f6ff; border-radius: 10px; padding: 12px }
+  .shipping-cell { display: flex; align-items: baseline; flex-wrap: wrap; column-gap: 6px }
+  .shipping-cell .mobile-label { display: inline-flex; gap: 5px; margin-bottom: 0 }
+  .shipping-cell .mobile-label svg { display: block }
+  .shipping, .shipping small { display: inline; white-space: normal; font-size: .8125rem; color: #475570 }
+  .shipping small { margin-left: 4px }
+  .items-footer { flex-wrap: wrap; padding: 16px 19px; gap: 6px }
+  .items-footer p { width: 100%; display: flex; align-items: center; justify-content: space-between }
+  .payer-strip { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; padding: 19px }
+  .payer-strip div:first-of-type, .payer-strip button { grid-column: 1/-1 }
+  .payer-strip button { width: 100%; min-height: 42px }
+  .page-footer { padding: 19px 5px 25px; text-align: center; text-wrap: balance }
+  .dialog-content { padding: 18px }
+  .dialog-heading { gap: 9px; margin-bottom: 14px }
+  .dialog-heading h2 { font-size: 1.1rem }
+  .dialog-heading > svg { width: 20px }
+  dl > div { flex-wrap: wrap; gap: 4px 12px }
+  .history-list h3 { gap: 6px; flex-wrap: wrap }
+  .dialog-actions > * { padding-inline: 11px }
+}
+
+@media (max-width: 440px) {
+  .box-art { top: 13%; width: 37%; right: -.5% }
+  .status-body { max-width: 70% }
+  .status-body h2 { font-size: 1.19rem }
+  .progress { margin-inline: -12px; max-width: none }
+  .step-label { font-size: .75rem }
+  .full-stage { display: none }
+  .compact-stage { display: inline }
+  .progress { display: grid; grid-template-columns: 1fr 1fr 1.08fr 1.28fr }
+  .progress li, .progress li:last-child { width: 100% }
+  .progress li:nth-child(3)::before { width: calc(109% - 28px) }
+  .step-label { max-width: none }
+  .history-trigger { font-size: .8rem }
+  .items-tools { padding-inline: 15px }
+}
+@media (max-width: 379px) {
+  .container { width: calc(100% - 20px) }
+  .history-trigger span { display: none }
+  .history-trigger { width: 36px }
+  .history-trigger svg { width: 20px; height: 20px }
+  .progress { margin-top: 15px }
+  .status-body p { font-size: .875rem }
+  .status-body { max-width: 74% }
+  .box-art { right: -5%; top: 15% }
+  .status-card, .invoice-card { padding-inline: 14px }
+  .status-body h2 { font-size: 1.09rem }
+  .invoice-head h2, .filters button { font-size: .8rem }
+  .bill-state { font-size: .75rem; padding: 4px 6px }
+  .filters { padding: 3px }
+  .filters button { gap: 4px; padding-inline: 2px }
+  .items-tools, tbody tr, .payer-strip, .items-footer { padding-inline: 13px }
+  .items-footer strong { font-size: 1.02rem }
+  .toolbar { gap: 9px }
+}
+
