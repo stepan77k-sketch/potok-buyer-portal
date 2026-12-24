@@ -2,12 +2,12 @@ import { useEffect, useRef, useState } from 'react'
 import { Building2, Check, Copy, History } from 'lucide-react'
 import { Header } from './components/Header'
 import { InvoiceCard, StatusCard } from './components/Summary'
-import { ApprovalModal, DevicePreview, HistoryModal, PayerModal } from './components/Dialogs'
+import { ApprovalModal, DevicePreview, HistoryModal, InvoiceModal, PayerModal } from './components/Dialogs'
 import { Items, noFilters } from './components/Items'
 import type { Order } from './domain/order'
 import { defaultStage, parseStage, snapshot, type Stage } from './domain/scenarios'
 
-type Dialog = 'history' | 'buyer' | 'approve' | 'preview' | null
+type Dialog = 'history' | 'buyer' | 'approve' | 'preview' | 'invoice' | null
 const readStage = () => parseStage(new URLSearchParams(location.search).get('stage'))
 
 export function App({ order }: { order: Order }) {
@@ -99,7 +99,7 @@ export function App({ order }: { order: Order }) {
         </div>
         <div className="summary" aria-live="polite">
           <StatusCard view={view} onPending={showPending} onReview={() => setDialog('approve')} />
-          <InvoiceCard view={view} />
+          <InvoiceCard view={view} onDetails={() => setDialog('invoice')} />
         </div>
         <Items view={view} selection={selection} onChange={setSelection} />
         <section className="panel payer-strip" aria-labelledby="payer-title">
@@ -137,6 +137,7 @@ export function App({ order }: { order: Order }) {
         />
       )}
       {dialog === 'history' && <HistoryModal stage={stage} onClose={close} />}
+      {dialog === 'invoice' && view.bill && <InvoiceModal view={view} onClose={close} />}
       {dialog === 'preview' && <DevicePreview onClose={close} />}
       {dialog === 'approve' && (
         <ApprovalModal view={view} onClose={close} onApprove={() => navigate('approved')} />

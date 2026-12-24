@@ -100,6 +100,7 @@ export function Header({ buyer, stage, onStage, onBuyer, onPreview }: HeaderProp
             aria-haspopup="dialog"
           >
             <span className="avatar">УП</span>
+            <span className="buyer-label">Реквизиты</span>
             <span className="wide-only">{buyer}</span>
             <ChevronDown size={17} className="wide-only" />
           </button>

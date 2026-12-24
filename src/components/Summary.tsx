@@ -1,4 +1,4 @@
-import { Check, Download, FileClock } from 'lucide-react'
+import { ArrowDown, Check, ChevronRight, Download, FileClock, Truck } from 'lucide-react'
 import box from '../assets/selection.webp'
 import { positions, rubles } from '../domain/order'
 import { steps, stages, type Snapshot, type Stage } from '../domain/scenarios'
@@ -6,7 +6,7 @@ import { steps, stages, type Snapshot, type Stage } from '../domain/scenarios'
 const compact: Record<Stage, string> = {
   received: 'Принята',
   matching: 'Подбор',
-  review: 'Проверка',
+  review: 'Ваш ответ',
   approved: 'Согласована',
 }
 
@@ -45,6 +45,7 @@ export function StatusCard({ view, onPending, onReview }: StatusProps) {
     stage,
     summary: { matched, all, pending },
   } = view
+  const waiting = pending === 1 ? view.items.find((line) => line.status === 'pending') : null
   return (
     <section className="panel status-card" aria-labelledby="status-title">
       <img className="box-art" src={box} alt="" width="660" height="440" />
@@ -64,27 +65,31 @@ export function StatusCard({ view, onPending, onReview }: StatusProps) {
                 {matched} из {positions(all)}
               </strong>
               .<br />
-              Пока ничего делать не нужно.
+              {pending > 0 &&
+                (waiting ? 'Уточняем цену и срок отгрузки.' : 'Уточняем цены и сроки отгрузки.')}
             </p>
             {pending > 0 && (
               <button className="text-link" onClick={onPending}>
-                Что ещё в подборе?
+                {waiting ? waiting.clientName : 'Что ещё в подборе?'} <ArrowDown size={16} />
               </button>
             )}
+            <p className="status-hint">Пока ничего делать не нужно.</p>
           </>
         )}
         {stage === 'review' && (
           <>
-            <p>Можно согласовать {positions(matched)} сейчас или дождаться остальных.</p>
-            <button className="text-link" onClick={onReview} aria-haspopup="dialog">
+            <p>Согласуйте предложение сейчас или дождитесь остальных товаров.</p>
+            <button className="primary approve" onClick={onReview} aria-haspopup="dialog">
               Согласовать {positions(matched)}
             </button>
           </>
         )}
         {stage === 'approved' && (
           <p>
-            Вы согласовали {positions(matched)}. Оставшиеся товары подбираем отдельно. Оплата в демо
-            не требуется.
+            Вы согласовали {positions(matched)}.{' '}
+            {pending > 0 &&
+              (waiting ? 'Оставшуюся позицию подберём отдельно. ' : 'Остальные позиции подберём отдельно. ')}
+            Оплата в демо не требуется.
           </p>
         )}
       </div>
@@ -93,7 +98,7 @@ export function StatusCard({ view, onPending, onReview }: StatusProps) {
   )
 }
 
-export function InvoiceCard({ view }: { view: Snapshot }) {
+export function InvoiceCard({ view, onDetails }: { view: Snapshot; onDetails: () => void }) {
   const { stage, bill, summary } = view
   if (!bill) {
     return (
@@ -114,10 +119,15 @@ export function InvoiceCard({ view }: { view: Snapshot }) {
       </div>
       <div className="amount">{rubles(summary.totalKopecks)}</div>
       <p className="invoice-note">
-        {stage === 'approved'
-          ? `За ${positions(summary.matched)}. Дополнительные товары в этот счёт не войдут.`
-          : `За ${positions(summary.matched)}. Сумма может измениться после подбора последней позиции.`}
+        В счёте {positions(summary.matched)}.{' '}
+        {summary.pending > 0 &&
+          (stage === 'approved'
+            ? 'Дополнительные товары в этот счёт не войдут.'
+            : 'Итог заявки может измениться после подбора.')}
       </p>
+      <button className="text-link invoice-details" onClick={onDetails} aria-haspopup="dialog">
+        <Truck size={18} /> Состав счёта и сроки <ChevronRight size={17} />
+      </button>
       <a
         className="primary download"
         href={import.meta.env.BASE_URL + bill.url.slice(1)}

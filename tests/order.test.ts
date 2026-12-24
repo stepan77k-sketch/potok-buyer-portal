@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest'
 import { readFileSync } from 'node:fs'
 import { createHash } from 'node:crypto'
 import source from '../src/data/order.json'
-import { filterLines, orderSchema, positions, rubles, summarize } from '../src/domain/order'
+import { filterLines, groupByShipping, orderSchema, positions, rubles, summarize } from '../src/domain/order'
 import { parseStage, snapshot } from '../src/domain/scenarios'
 
 const order = orderSchema.parse(source)
@@ -79,6 +79,27 @@ describe('Исходные данные и расчёты', () => {
     expect(createHash('sha256').update(file).digest('hex')).toBe(
       '2ef1a0789df8505bd1e3615409a79b0af3f1978f07ba7931021730a383d8c7fd',
     )
+  })
+})
+
+describe('Состав счёта по срокам отгрузки', () => {
+  it('объединяет оценённые позиции, пропуская ожидающую строку', () => {
+    expect(groupByShipping(order.items)).toEqual([
+      { shippingEta: '2-3 рабочих дня после оплаты', count: 7, totalKopecks: 6584400 },
+      { shippingEta: '5-7 рабочих дней после оплаты', count: 2, totalKopecks: 6594200 },
+    ])
+    expect(groupByShipping(snapshot(order, 'received').items)).toEqual([])
+  })
+
+  it('сохраняет сумму оценённых строк без срока и отличает их от ожидающей позиции', () => {
+    const items = order.items.map((line) =>
+      line.id === 1 || line.id === 9 ? { ...line, shippingEta: null } : line,
+    )
+    const groups = groupByShipping(items)
+    expect(groups.find((group) => group.shippingEta === null)).toEqual({
+      shippingEta: null, count: 2, totalKopecks: 3354600,
+    })
+    expect(groups.reduce((sum, group) => sum + group.totalKopecks, 0)).toBe(13178600)
   })
 })
 

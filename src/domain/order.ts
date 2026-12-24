@@ -33,6 +33,18 @@ const lineSchema = z.discriminatedUnion('status', [
 export type Line = z.infer<typeof lineSchema>
 export type Filter = 'all' | Line['status']
 
+export function groupByShipping(items: readonly Line[]) {
+  const groups = new Map<string | null, { count: number; totalKopecks: number }>()
+  for (const line of items) {
+    if (line.status !== 'matched') continue
+    const group = groups.get(line.shippingEta) ?? { count: 0, totalKopecks: 0 }
+    group.count++
+    group.totalKopecks += line.lineTotalKopecks
+    groups.set(line.shippingEta, group)
+  }
+  return Array.from(groups, ([shippingEta, group]) => ({ shippingEta, ...group }))
+}
+
 export function summarize(items: readonly Line[]) {
   let totalKopecks = 0
   let matched = 0

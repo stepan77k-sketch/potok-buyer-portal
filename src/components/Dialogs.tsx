@@ -1,6 +1,6 @@
-import { useEffect, useRef, useState, type ReactNode } from 'react'
-import { Building2, Check, Copy, History, ListChecks, Smartphone, X } from 'lucide-react'
-import { positions, rubles, type Order } from '../domain/order'
+import { useLayoutEffect, useRef, useState, type ReactNode } from 'react'
+import { Building2, Check, Clock3, Copy, History, ListChecks, Smartphone, Truck, X } from 'lucide-react'
+import { groupByShipping, positions, rubles, type Order } from '../domain/order'
 import { stages, steps, type Snapshot, type Stage } from '../domain/scenarios'
 
 interface ModalProps {
@@ -12,7 +12,8 @@ interface ModalProps {
 
 function Modal({ title, icon, children, onClose }: ModalProps) {
   const ref = useRef<HTMLDialogElement>(null)
-  useEffect(() => {
+  // Close while the dialog is still mounted so the browser restores the opener's focus.
+  useLayoutEffect(() => {
     const dialog = ref.current!
     dialog.showModal()
     return () => dialog.close()
@@ -102,6 +103,44 @@ export function HistoryModal({ stage, onClose }: { stage: Stage; onClose: () => 
           )
         })}
       </ol>
+    </Modal>
+  )
+}
+
+export function InvoiceModal({ view, onClose }: { view: Snapshot; onClose: () => void }) {
+  const pending = view.items.filter((line) => line.status === 'pending')
+  return (
+    <Modal title="Что входит в счёт" icon={<Truck />} onClose={onClose}>
+      <h3 id="shipping-title">Отгрузка после оплаты</h3>
+      <dl className="breakdown" aria-labelledby="shipping-title">
+        {groupByShipping(view.items).map(({ shippingEta, count, totalKopecks }) => (
+          <div key={shippingEta}>
+            <dt>
+              <span>
+                {shippingEta?.replace(/ после оплаты$/, '').replace(/(\d)-(\d)/, '$1–$2') ?? 'Срок уточняется'}
+              </span>
+              <small>{positions(count)}</small>
+            </dt>
+            <dd>{rubles(totalKopecks)}</dd>
+          </div>
+        ))}
+        <div className="bill-total">
+          <dt>
+            <span>Всего в счёте</span>
+            <small>{positions(view.summary.matched)}</small>
+          </dt>
+          <dd>{rubles(view.summary.totalKopecks)}</dd>
+        </div>
+      </dl>
+      {pending.length > 0 && (
+        <section className="excluded">
+          <h3><Clock3 size={17} /> Не входит в счёт</h3>
+          {pending.map((line) => (
+            <p key={line.id}>{line.clientName} · {line.quantity} {line.unit}</p>
+          ))}
+          <small>{pending.length === 1 ? 'Уточняем цену и срок отгрузки.' : 'Уточняем цены и сроки отгрузки.'}</small>
+        </section>
+      )}
     </Modal>
   )
 }

@@ -64,7 +64,7 @@
     grid-template-areas: 'num req req item item' '. qty price ship cost'; padding: 21px;
   }
   tbody td, tbody th, tbody tr > * { width: auto !important; border: 0; padding: 0 !important; font-size: .9375rem }
-  tbody .number { grid-area: num; border-radius: 6px; background: #f0f3f8; padding: 3px 4px !important; font-size: .8125rem; text-align: center }
+  tbody .number { grid-area: num; border-radius: 6px; background: #f0f3f8; padding: 3px 4px !important; font-size: .8125rem; text-align: center; white-space: nowrap }
   .number .mobile-label { display: inline }
   tbody .request { grid-area: req; color: var(--ink); font-weight: 500 }
   tbody .offer { grid-area: item }
@@ -105,9 +105,11 @@
   .brand img { width: 33px }
   .wide-only { display: none }
   .divider { display: none }
-  .avatar { width: 36px; height: 36px; font-size: .8125rem }
+  .buyer { min-height: 40px; gap: 7px }
+  .avatar { width: 32px; height: 32px; font-size: .78rem }
+  .buyer-label { display: inline; font-size: .84rem; color: var(--link) }
   .demo-btn { font-size: .84rem; height: 36px; padding-inline: 10px; gap: 6px }
-  .scenarios { right: -50px }
+  .scenarios { right: -120px }
   .title-row { margin: 20px auto 16px; gap: 3px }
   h1 { font-size: clamp(1.3rem, 5.85vw, 1.62rem) }
   h2 { font-size: 1.2rem }
@@ -118,11 +120,14 @@
   .summary { display: flex; flex-direction: column; gap: 14px }
   .box-art { top: 6%; width: min(38%, 184px); right: 0 }
   .status-card { padding: 21px 19px 18px; min-height: 210px }
-  .status-body { padding: 0; max-width: 67% }
+  .status-body { padding: 0; max-width: 100% }
   .status-body h2 { font-size: 1.25rem }
   .status-body p { font-size: .92rem; margin-top: 7px }
   .text-link { font-size: .9rem }
-  .status-body .text-link { margin-top: 1px }
+  .status-body h2, .status-body > p:not(.status-hint) { max-width: 68% }
+  .status-body .text-link { max-width: 100% }
+  .status-body .status-hint { font-size: .875rem }
+  .approve { margin-top: 12px }
   .progress { margin: 21px -9px 0 }
   .progress li { gap: 8px }
   .step-label { font-size: .81rem; line-height: 1.28 }
@@ -134,7 +139,8 @@
   .bill-state { font-size: .78rem; padding-inline: 9px }
   .invoice-head h2 { font-size: .925rem }
   .amount { font-size: 1.875rem; margin: 7px 0 4px }
-  .invoice-note { font-size: .875rem; margin-bottom: 14px; max-width: none }
+  .invoice-note { font-size: .875rem; max-width: none }
+  .invoice-details { margin: 0 0 6px }
   .invoice-card small { margin-top: 8px }
   .no-invoice { padding: 20px }
   .items, .payer-strip { margin-top: 14px }
@@ -177,9 +183,11 @@
   .dialog-actions > * { padding-inline: 11px }
 }
 
-@media (max-width: 440px) {
-  .box-art { top: 13%; width: 37%; right: -.5% }
-  .status-body { max-width: 70% }
+@media (max-width: 480px) {
+  .avatar { display: none }
+  .scenarios { right: -84px }
+  .box-art { top: 8%; width: 37%; right: -.5% }
+  .status-body h2, .status-body > p:not(.status-hint) { max-width: 70% }
   .status-body h2 { font-size: 1.19rem }
   .progress { margin-inline: -12px; max-width: none }
   .step-label { font-size: .75rem }
@@ -191,17 +199,26 @@
   .step-label { max-width: none }
   .history-trigger { font-size: .8rem }
   .items-tools { padding-inline: 15px }
+  .breakdown > div { gap: 4px 8px; padding-block: 11px; font-size: .875rem }
+  .breakdown .bill-total { padding-inline: 10px }
+  .bill-total dd { font-size: 1.08rem }
 }
 @media (max-width: 379px) {
   .container { width: calc(100% - 20px) }
   .history-trigger span { display: none }
   .history-trigger { width: 36px }
   .history-trigger svg { width: 20px; height: 20px }
-  .progress { margin-top: 15px }
+  .top-inner { min-height: 54px }
+  .demo-btn > svg:first-child { display: none }
+  .demo-btn { padding-inline: 7px }
+  .scenarios { right: -78px }
+  .title-row { margin: 10px auto }
+  .summary { gap: 10px }
+  .progress { margin-top: 12px }
   .status-body p { font-size: .875rem }
-  .status-body { max-width: 74% }
-  .box-art { right: -5%; top: 15% }
-  .status-card, .invoice-card { padding-inline: 14px }
+  .status-body h2, .status-body > p:not(.status-hint) { max-width: 74% }
+  .box-art { right: -4%; top: 9% }
+  .status-card, .invoice-card { padding: 14px }
   .status-body h2 { font-size: 1.09rem }
   .invoice-head h2, .filters button { font-size: .8rem }
   .bill-state { font-size: .75rem; padding: 4px 6px }
@@ -210,5 +227,21 @@
   .items-tools, tbody tr, .payer-strip, .items-footer { padding-inline: 13px }
   .items-footer strong { font-size: 1.02rem }
   .toolbar { gap: 9px }
+  .dialog-content { padding: 15px }
+  .dialog-heading { gap: 7px }
+  .dialog-heading h2 { font-size: 1rem }
+  .dialog-actions { gap: 8px; flex-wrap: wrap }
+  .dialog-actions > * { font-size: .875rem }
+}
+
+@media (max-width: 480px) and (max-height: 610px) {
+  .top-inner { min-height: 48px }
+  .title-row { margin: 6px auto }
+  .status-card, .invoice-card { padding-block: 10px }
+  .status-body p { line-height: 1.4 }
+  .progress { margin-top: 10px }
+  .amount { margin-block: 3px }
+  .invoice-details { min-height: 36px; margin-bottom: 4px }
+  .download { min-height: 44px }
 }
 
